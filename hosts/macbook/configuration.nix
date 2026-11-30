@@ -50,17 +50,18 @@
     ];
 
     casks = [
-      "aws/tap/ec2-spot-interrupter"
-      "drawio"
       {
         name = "firefox";
         args.appdir = "~/Applications";
       }
+      "aws/tap/ec2-spot-interrupter"
+      "bitwarden"
+      "claude"
+      "cursor"
+      "drawio"
       "firefox@developer-edition"
       "notunes"
       "obsidian"
-      "cursor"
-      "claude"
       "windows-app"
     ];
   };
@@ -83,13 +84,13 @@
       CustomUserPreferences.NSGlobalDomain."com.apple.mouse.linear" = true;
 
       dock.persistent-apps = [
+        { app = "/Users/${user}/Applications/Home Manager Apps/kitty.app"; }
         { app = "/Users/${user}/Applications/Firefox.app"; }
         { app = "/Applications/Firefox Developer Edition.app"; }
+        { app = "/Applications/Obsidian.app"; }
         { app = "/Applications/Microsoft Teams.app"; }
         { app = "/Applications/Microsoft Outlook.app"; }
-        { app = "/Applications/Obsidian.app"; }
         { app = "/Applications/Claude.app"; }
-        { app = "/Users/${user}/Applications/Home Manager Apps/kitty.app"; }
       ];
 
       trackpad = {
