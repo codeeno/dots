@@ -78,6 +78,10 @@
         "com.apple.mouse.tapBehavior" = 1;
       };
 
+      # Turn off pointer acceleration when using a mouse
+      ".GlobalPreferences"."com.apple.mouse.scaling" = 0.6875;
+      CustomUserPreferences.NSGlobalDomain."com.apple.mouse.linear" = true;
+
       dock.persistent-apps = [
         { app = "/Users/${user}/Applications/Firefox.app"; }
         { app = "/Applications/Firefox Developer Edition.app"; }
