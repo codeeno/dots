@@ -50,17 +50,18 @@
     ];
 
     casks = [
-      "aws/tap/ec2-spot-interrupter"
-      "drawio"
       {
         name = "firefox";
         args.appdir = "~/Applications";
       }
+      "aws/tap/ec2-spot-interrupter"
+      "bitwarden"
+      "claude"
+      "cursor"
+      "drawio"
       "firefox@developer-edition"
       "notunes"
       "obsidian"
-      "cursor"
-      "claude"
       "windows-app"
     ];
   };
