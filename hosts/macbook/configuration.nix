@@ -58,10 +58,10 @@
       }
       "firefox@developer-edition"
       "notunes"
-      "raycast"
-      "headlamp"
+      "obsidian"
       "cursor"
       "claude"
+      "windows-app"
     ];
   };
 
@@ -80,6 +80,11 @@
 
       dock.persistent-apps = [
         { app = "/Users/${user}/Applications/Firefox.app"; }
+        { app = "/Applications/Firefox Developer Edition.app"; }
+        { app = "/Applications/Microsoft Teams.app"; }
+        { app = "/Applications/Microsoft Outlook.app"; }
+        { app = "/Applications/Obsidian.app"; }
+        { app = "/Applications/Claude.app"; }
         { app = "/Users/${user}/Applications/Home Manager Apps/kitty.app"; }
       ];
 
