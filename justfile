@@ -1,4 +1,4 @@
-hostname := shell('h=$(hostname); if [ "$h" = "M-KHYYY0K712" ]; then echo macbook; else echo "$h"; fi')
+hostname := if os() == "macos" { "macbook" } else { shell('hostname') }
 user := shell('whoami')
 
 switch-darwin:

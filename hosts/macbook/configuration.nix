@@ -42,13 +42,17 @@
       "chdig"
       "duckdb"
       "llmfit"
+      "mas"
       "openssl"
     ];
 
     casks = [
       "aws/tap/ec2-spot-interrupter"
       "drawio"
-      "firefox"
+      {
+        name = "firefox";
+        args.appdir = "~/Applications";
+      }
       "firefox@developer-edition"
       "notunes"
       "raycast"
@@ -56,6 +60,10 @@
       "cursor"
       "claude"
     ];
+
+    masApps = {
+      WireGuard = 1451685025;
+    };
   };
 
   system = {
@@ -68,7 +76,13 @@
         InitialKeyRepeat = 10;
         KeyRepeat = 1;
         "com.apple.swipescrolldirection" = false;
+        "com.apple.mouse.tapBehavior" = 1;
       };
+
+      dock.persistent-apps = [
+        { app = "/Users/${user}/Applications/Firefox.app"; }
+        { app = "/Users/${user}/Applications/Home Manager Apps/kitty.app"; }
+      ];
 
       trackpad = {
         Clicking = true;
