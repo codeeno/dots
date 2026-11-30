@@ -33,6 +33,7 @@
     packages = with pkgs; [
       acli
       aws-nuke
+      bitwarden-desktop
       clickhouse
       crossplane-cli
       github-copilot-cli

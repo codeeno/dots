@@ -46,7 +46,6 @@
       "chdig"
       "duckdb"
       "llmfit"
-      "mas"
       "openssl"
     ];
 
@@ -64,10 +63,6 @@
       "cursor"
       "claude"
     ];
-
-    masApps = {
-      WireGuard = 1451685025;
-    };
   };
 
   system = {
