@@ -25,6 +25,10 @@
     nameserver 10.0.1.50
   '';
 
+  environment.etc."resolver/kleboth.de".text = ''
+    nameserver 10.0.1.50
+  '';
+
   homebrew = {
     enable = true;
 
