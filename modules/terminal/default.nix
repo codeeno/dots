@@ -95,6 +95,7 @@
     ./lazyvim
     ./mise.nix
     ./opencode
+    ./sofka.nix
     ./ssh.nix
     ./starship.nix
     ./tmux

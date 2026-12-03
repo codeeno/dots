@@ -2,6 +2,14 @@
 {
   system.primaryUser = user;
 
+  # Written to /etc/nix/nix.custom.conf
+  determinateNix.customSettings = {
+    extra-substituters = [ "https://nkl-sofka.cachix.org" ];
+    extra-trusted-public-keys = [
+      "nkl-sofka.cachix.org-1:hLg9frFNJynrxe7SSBb/p6pbawlpZmG10bw+wLsTufw="
+    ];
+  };
+
   nix-homebrew = {
     enable = true;
     enableRosetta = false;

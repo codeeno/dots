@@ -13,6 +13,9 @@
       url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    determinate = {
+      url = "https://flakehub.com/f/DeterminateSystems/determinate/3";
+    };
     nix-homebrew = {
       url = "github:zhaofengli/nix-homebrew";
     };
@@ -22,6 +25,9 @@
     };
     zjstatus = {
       url = "github:dj95/zjstatus";
+    };
+    sofka = {
+      url = "github:nklmilojevic/sofka";
     };
   };
 
@@ -41,10 +47,11 @@
           };
           modules = [
             ./hosts/macbook/configuration.nix
+            inputs.determinate.darwinModules.default
             inputs.nix-homebrew.darwinModules.nix-homebrew
             {
               nixpkgs.config.allowUnfree = true;
-              nix.enable = false; # Let determinate handle Nix instead of nix-darwin
+              determinateNix.enable = true; # Let determinate handle Nix instead of nix-darwin
             }
           ];
         };
