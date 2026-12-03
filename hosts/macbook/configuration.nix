@@ -58,10 +58,12 @@
       "bitwarden"
       "claude"
       "cursor"
+      "datagrip"
       "drawio"
       "firefox@developer-edition"
       "notunes"
       "obsidian"
+      "rectangle"
       "windows-app"
     ];
   };
