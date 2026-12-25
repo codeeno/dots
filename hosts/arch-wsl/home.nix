@@ -54,7 +54,8 @@
         '';
       in
       pkgs.symlinkJoin {
-        name = "opencode-syslinker";
+        pname = "opencode-syslinker";
+        inherit (pkgs.opencode) version; # Home Manager checks it
         paths = [ pkgs.opencode ];
         postBuild = ''
           rm -f "$out/bin/opencode"
