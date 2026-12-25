@@ -13,8 +13,8 @@ let
     dnsHosts = {
       "host.docker.internal" = "host.lima.internal";
     };
-    vmType = if pkgs.stdenv.isDarwin then "vz" else "qemu";
-    rosetta = if pkgs.stdenv.isDarwin then true else false;
+    vmType = if pkgs.stdenv.hostPlatform.isDarwin then "vz" else "qemu";
+    rosetta = if pkgs.stdenv.hostPlatform.isDarwin then true else false;
   };
 in
 {
