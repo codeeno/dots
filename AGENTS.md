@@ -48,6 +48,8 @@ hosts/
   chihiro/home.nix                     # Linux desktop (x86_64-linux)
   macbook/home.nix                     # macOS work laptop (aarch64-darwin)
   macbook/configuration.nix            # nix-darwin system config
+  cachyos/home.nix                     # CachyOS desktop (x86_64-linux)
+  cachyos/pacman.txt                   # Packages installed via pacman (Docker, GUI apps)
   arch-wsl/home.nix                    # WSL (x86_64-linux, minimal)
 modules/
   terminal/default.nix                 # Hub: packages, aliases, env vars, imports sub-modules
@@ -148,6 +150,7 @@ via Nix store paths in `zsh/default.nix`. Functions use lowercase names, `local`
 |------|--------|---------|-------|
 | `chihiro` | x86_64-linux | terminal, kitty, zellij, claude-code, opencode, opencode-desktop, llm, colima | NVIDIA GPU, nerd-fonts, xsel |
 | `macbook` | aarch64-darwin | terminal, kitty, ghostty, zed, zellij, claude-code, opencode, opencode-desktop, llm, colima | nix-darwin, work git email |
+| `cachyos` | x86_64-linux | terminal, kitty, zellij, claude-code, opencode, llm | CachyOS (KDE Wayland), Docker and GUI apps via pacman, nerd-fonts, wl-clipboard, ssh-agent |
 | `arch-wsl` | x86_64-linux | terminal, claude-code, llm | Minimal, ssh-agent |
 
 ## Git Conventions

@@ -1,0 +1,21 @@
+# Installed by `just switch-pacman`, which `just switch-hm` also runs.
+
+# Needs a one-time setup:
+#   sudo systemctl enable --now docker.service
+#   sudo usermod -aG docker $USER
+docker
+docker-buildx
+docker-compose
+
+# GUI apps, so that they use the distro's GPU driver
+discord
+kitty
+opencode # keep on the same source as opencode-desktop, they share a database
+opencode-desktop
+
+# Gaming
+cachyos-gaming-applications
+cachyos-gaming-meta
+proton-cachyos-slr
+protonup-qt
+umu-launcher

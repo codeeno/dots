@@ -98,6 +98,20 @@
           ];
         };
 
+        "sebastian@cachyos" = home-manager.lib.homeManagerConfiguration {
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+          extraSpecialArgs = {
+            inherit inputs;
+            user = "sebastian";
+          };
+          modules = [
+            {
+              nixpkgs.config.allowUnfree = true;
+            }
+            ./hosts/cachyos/home.nix
+          ];
+        };
+
       };
     };
 }
