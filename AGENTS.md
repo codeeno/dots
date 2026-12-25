@@ -41,7 +41,6 @@ The `justfile` auto-detects hostname and user. There are **no tests** — valida
 ```
 flake.nix                              # Entry point: inputs, outputs, homeConfigurations
 justfile                               # Task runner (just)
-overlays/default.nix                   # Nixpkgs overlays (zjstatus)
 hosts/
   chihiro/home.nix                     # Linux desktop (x86_64-linux)
   macbook/home.nix                     # macOS work laptop (aarch64-darwin)
