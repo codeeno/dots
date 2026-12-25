@@ -18,6 +18,9 @@ There are no traditional build/test/lint pipelines or CI/CD. The "build" is `hom
 just switch-hm              # or: home-manager switch --flake .#<user>@<hostname> --print-build-logs
 just switch-hm-dry-run      # dry run: validates Nix evaluation without applying
 
+# Install missing packages from hosts/<hostname>/pacman.txt (also run by switch-hm)
+just switch-pacman
+
 # Apply nix-darwin system configuration (macOS only)
 just switch-darwin
 
