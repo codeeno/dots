@@ -2,7 +2,7 @@
 //# General
 //####################################################
 
-theme "tokyo-night-storm"
+theme "tokyo-night-custom" // theme.nix
 copy_on_select true
 default_shell "zsh"
 show_startup_tips false

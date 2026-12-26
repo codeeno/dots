@@ -26,6 +26,10 @@ let
   '';
 in
 {
+  imports = [
+    ./theme.nix
+  ];
+
   programs.zellij = {
     enable = lib.mkDefault true;
   };
