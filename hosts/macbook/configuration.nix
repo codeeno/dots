@@ -64,6 +64,7 @@
       "notunes"
       "obsidian"
       "rectangle"
+      "rex-app"
       "windows-app"
     ];
   };
