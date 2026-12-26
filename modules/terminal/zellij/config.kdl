@@ -7,6 +7,11 @@ copy_on_select true
 default_shell "zsh"
 show_startup_tips false
 
+// Key hints: shown in a corner when entering a mode, F1 toggles the whole bar
+bars_hidden_on_start "status-bar"
+mode_hints_when_bars_hidden true
+hidden_bars_notification false
+
 // Zellij saves the unwrapped neovim store path, which lacks the wrapper's PATH
 // (linters, language servers). Restore sessions with the nvim from PATH instead
 post_command_discovery_hook "echo \"$RESURRECT_COMMAND\" | sed 's#^/nix/store/[^ ]*/bin/nvim#nvim#'"
@@ -117,6 +122,11 @@ keybinds {
       SwitchToMode "Tab"
       MessagePlugin "smart-tabs" { name "set_focused_to_managed"; }
     }
+  }
+
+  // Not while locked, so that neovim keeps F1
+  shared_except "locked" {
+    bind "F1" { ToggleBars "status-bar"; }
   }
 
   // Move mode, its stock bind Ctrl h is used for pane navigation above

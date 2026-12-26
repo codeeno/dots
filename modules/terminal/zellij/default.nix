@@ -5,11 +5,13 @@
   ...
 }:
 let
-  # Each file returns the plugin's wasm file (src) and its settings
+  # Each file returns the plugin's wasm file (src), its settings and optionally the
+  # packages these need
   plugins = lib.mapAttrs (_: file: import file { inherit config lib pkgs; }) {
     autolock = ./plugins/autolock.nix;
     navigator = ./plugins/navigator.nix;
     smart-tabs = ./plugins/smart-tabs.nix;
+    zjstatus = ./plugins/zjstatus.nix;
   };
   pluginPath = name: "zellij/plugins/${name}.wasm";
   # Nested attribute sets become nested blocks
@@ -24,6 +26,16 @@ let
     ${name} location="file:${config.xdg.configHome}/${pluginPath name}" {
     ${lib.concatLines (settingsToKdl plugin.settings)}}
   '';
+
+  # A custom default layout drops the stock swap layouts (Alt [ and Alt ]), so
+  # take them from zellij and replace its tab bar with zjstatus
+  swapLayouts = pkgs.runCommand "zellij-default.swap.kdl" { } ''
+    export HOME=$TMPDIR
+    ${lib.getExe config.programs.zellij.package} setup --dump-swap-layout default > stock.kdl
+    sed '/pane size=1 borderless=true {/{N;/"tab-bar"/{s/size=1/size=2/;s/"tab-bar"/"zjstatus"/}}' stock.kdl > $out
+    grep -q '"zjstatus"' $out
+    if grep '"tab-bar"' $out; then exit 1; fi
+  '';
 in
 {
   imports = [
@@ -34,16 +46,16 @@ in
     enable = lib.mkDefault true;
   };
 
+  home.packages = lib.concatMap (plugin: plugin.packages or [ ]) (lib.attrValues plugins);
+
   home.shellAliases.zj = "zellij";
 
   xdg.configFile = {
     "zellij/config.kdl".source = pkgs.replaceVars ./config.kdl {
       plugins = lib.concatStrings (lib.mapAttrsToList toKdl plugins);
     };
-    "zellij/layouts" = {
-      source = ./layouts;
-      recursive = true;
-    };
+    "zellij/layouts/default.kdl".source = ./layouts/default.kdl;
+    "zellij/layouts/default.swap.kdl".source = swapLayouts;
   }
   # Linked to fixed paths, as zellij asks for plugin permissions again when the path changes
   // lib.mapAttrs' (
