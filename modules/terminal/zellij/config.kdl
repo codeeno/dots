@@ -79,6 +79,13 @@ keybinds {
     bind "Alt [" { PreviousSwapLayout; }
     bind "Alt ]" { NextSwapLayout; }
 
+    // Toggle between the agent and the current tab, see scripts/agent.nix
+    bind "Alt o" {
+      Run "zellij-agent" {
+        background true
+      };
+    }
+
     // Pick, create, rename or delete sessions with zellij-jolt
     bind "Alt p" {
       Run "zellij-jolt" {

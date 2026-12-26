@@ -27,6 +27,7 @@ let
     ${lib.concatLines (settingsToKdl plugin.settings)}}
   '';
 
+  # The agent is not listed, Alt o opens it when needed, see scripts/agent.nix
   projectTabs = [
     "tab" # shell
     "tab { pane command=\"nvim\"; }"
@@ -49,6 +50,7 @@ let
 in
 {
   imports = [
+    ./scripts/agent.nix
     ./scripts/jolt.nix
     ./theme.nix
   ];
