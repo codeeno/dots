@@ -61,8 +61,9 @@ modules/
   services/                            # Background services (colima.nix)
 ```
 
-Not all modules are imported by `terminal/default.nix`. Some (claude-code, opencode, llm,
-ghostty, zellij) are imported individually per host in `hosts/<hostname>/home.nix`.
+Not all modules are imported by `terminal/default.nix`. Some (claude-code, granted, llm,
+zellij) and everything in `programs/` and `services/` are imported individually per host in
+`hosts/<hostname>/home.nix`.
 
 ## Code Style Guidelines
 
@@ -148,10 +149,10 @@ via Nix store paths in `zsh/default.nix`. Functions use lowercase names, `local`
 
 | Host | System | Imports | Notes |
 |------|--------|---------|-------|
-| `chihiro` | x86_64-linux | terminal, kitty, zellij, claude-code, opencode, opencode-desktop, llm, colima | NVIDIA GPU, nerd-fonts, xsel |
-| `macbook` | aarch64-darwin | terminal, kitty, ghostty, zed, zellij, claude-code, opencode, opencode-desktop, llm, colima | nix-darwin, work git email |
-| `cachyos` | x86_64-linux | terminal, kitty, zellij, claude-code, opencode, llm | CachyOS (KDE Wayland), Docker and GUI apps via pacman, nerd-fonts, wl-clipboard, ssh-agent |
-| `arch-wsl` | x86_64-linux | terminal, claude-code, llm | Minimal, ssh-agent |
+| `chihiro` | x86_64-linux | terminal, kitty, zellij, claude-code, opencode-desktop, llm, colima | NVIDIA GPU, nerd-fonts, xsel |
+| `macbook` | aarch64-darwin | terminal, kitty, ghostty, zed, zellij, claude-code, opencode-desktop, granted, llm, colima | nix-darwin, work git email |
+| `cachyos` | x86_64-linux | terminal, kitty, ghostty, zellij, claude-code, llm | CachyOS (KDE Wayland), Docker and GUI apps via pacman, nerd-fonts, wl-clipboard, ssh-agent |
+| `arch-wsl` | x86_64-linux | terminal, zellij, claude-code, llm | Minimal, ssh-agent |
 
 ## Git Conventions
 
@@ -174,6 +175,7 @@ via Nix store paths in `zsh/default.nix`. Functions use lowercase names, `local`
 | `gp` | `git pull` | git module |
 | `groot` | `cd $(git rev-parse --show-toplevel)` | git module |
 | `ldo` | `lazydocker` | terminal/default.nix |
+| `zj` | `zellij` | zellij module |
 
 ## MCP Servers
 

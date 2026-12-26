@@ -1,50 +1,81 @@
-{ lib, pkgs, ... }:
 {
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  # Each file returns the plugin's wasm file (src), its settings and optionally the
+  # packages these need
+  plugins = lib.mapAttrs (_: file: import file { inherit config lib pkgs; }) {
+    autolock = ./plugins/autolock.nix;
+    navigator = ./plugins/navigator.nix;
+    smart-tabs = ./plugins/smart-tabs.nix;
+    zjstatus = ./plugins/zjstatus.nix;
+  };
+  pluginPath = name: "zellij/plugins/${name}.wasm";
+  # Nested attribute sets become nested blocks
+  settingsToKdl = lib.mapAttrsToList (
+    key: value:
+    if lib.isAttrs value then
+      "${key} {\n${lib.concatLines (settingsToKdl value)}}"
+    else
+      "${key} ${builtins.toJSON value}"
+  );
+  toKdl = name: plugin: ''
+    ${name} location="file:${config.xdg.configHome}/${pluginPath name}" {
+    ${lib.concatLines (settingsToKdl plugin.settings)}}
+  '';
+
+  # The agent is not listed, Alt o opens it when needed, see scripts/agent.nix
+  projectTabs = [
+    "tab" # shell
+    "tab { pane command=\"nvim\"; }"
+  ];
+  layout =
+    tabs:
+    pkgs.replaceVars ./layouts/default.kdl {
+      tabs = lib.concatMapStrings (tab: "  ${tab}\n") tabs;
+    };
+
+  # A custom default layout drops the stock swap layouts (Alt [ and Alt ]), so
+  # take them from zellij and replace its tab bar with zjstatus
+  swapLayouts = pkgs.runCommand "zellij-default.swap.kdl" { } ''
+    export HOME=$TMPDIR
+    ${lib.getExe config.programs.zellij.package} setup --dump-swap-layout default > stock.kdl
+    sed '/pane size=1 borderless=true {/{N;/"tab-bar"/{s/size=1/size=2/;s/"tab-bar"/"zjstatus"/}}' stock.kdl > $out
+    grep -q '"zjstatus"' $out
+    if grep '"tab-bar"' $out; then exit 1; fi
+  '';
+in
+{
+  imports = [
+    ./scripts/agent.nix
+    ./scripts/jolt.nix
+    ./scripts/side-terminal.nix
+    ./theme.nix
+  ];
+
   programs.zellij = {
     enable = lib.mkDefault true;
   };
 
-  # xdg.configFile."zellij/layouts/default.kdl".text = ''
-  #   layout {
-  #       default_tab_template {
-  #           children
-  #           pane size=1 borderless=true {
-  #               plugin location="file://${pkgs.zellijPlugins.zjstatus}" {
-  #                   format_left   "{mode} #[fg=#89B4FA,bold]{session}"
-  #                   format_center "{tabs}"
-  #                   format_right  "{command_git_branch} {datetime}"
-  #                   format_space  ""
-  #
-  #                   border_enabled  "false"
-  #                   border_char     "─"
-  #                   border_format   "#[fg=#6C7086]{char}"
-  #                   border_position "top"
-  #
-  #                   hide_frame_for_single_pane "true"
-  #
-  #                   mode_normal  "#[bg=blue] "
-  #                   mode_tmux    "#[bg=#ffc387] "
-  #
-  #                   tab_normal   "#[fg=#6C7086] {name} "
-  #                   tab_active   "#[fg=#9399B2,bold,italic] {name} "
-  #
-  #                   command_git_branch_command     "git rev-parse --abbrev-ref HEAD"
-  #                   command_git_branch_format      "#[fg=blue] {stdout} "
-  #                   command_git_branch_interval    "10"
-  #                   command_git_branch_rendermode  "static"
-  #
-  #                   datetime        "#[fg=#6C7086,bold] {format} "
-  #                   datetime_format "%A, %d %b %Y %H:%M"
-  #                   datetime_timezone "Europe/Berlin"
-  #               }
-  #           }
-  #       }
-  #   }
-  # '';
+  home.packages = lib.concatMap (plugin: plugin.packages or [ ]) (lib.attrValues plugins);
 
-  xdg.configFile."zellij/config.kdl".source = ./config.kdl;
-  xdg.configFile."zellij/layouts" = {
-    source = ./layouts;
-    recursive = true;
-  };
+  home.shellAliases.zj = "zellij";
+
+  xdg.configFile = {
+    "zellij/config.kdl".source = pkgs.replaceVars ./config.kdl {
+      plugins = lib.concatStrings (lib.mapAttrsToList toKdl plugins);
+    };
+    "zellij/layouts/default.kdl".source = layout [ ];
+    "zellij/layouts/default.swap.kdl".source = swapLayouts;
+    # For new project sessions, see scripts/jolt.nix
+    "zellij/layouts/project.kdl".source = layout projectTabs;
+    "zellij/layouts/project.swap.kdl".source = swapLayouts;
+  }
+  # Linked to fixed paths, as zellij asks for plugin permissions again when the path changes
+  // lib.mapAttrs' (
+    name: plugin: lib.nameValuePair (pluginPath name) { source = plugin.src; }
+  ) plugins;
 }

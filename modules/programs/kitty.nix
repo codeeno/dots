@@ -82,6 +82,8 @@
       "kitty_mod+p" = "no_op";
       "kitty_mod+u" = "no_op";
       "kitty_mod+n" = "no_op";
+      "kitty_mod+s" = "no_op";
+      "kitty_mod+x" = "no_op";
 
       "kitty_mod+[" = "no_op";
       "kitty_mod+]" = "no_op";

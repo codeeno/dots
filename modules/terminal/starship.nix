@@ -121,7 +121,7 @@
       };
 
       character = {
-        format = ''[╰─$symbol](fg:current_line) '';
+        format = "[╰─$symbol](fg:current_line) ";
       };
     };
   };

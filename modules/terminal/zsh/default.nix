@@ -1,4 +1,9 @@
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 {
   programs.zsh = {
@@ -6,6 +11,22 @@
     dotDir = "${config.xdg.configHome}/zsh";
 
     enableCompletion = true;
+    # -C skips checking all completion files on every start. Instead, rebuild the cache
+    # when a completion directory changed, eg. by pacman. Changes in the Nix store have
+    # no usable timestamps, see zcompdump below for these
+    completionInit = ''
+      autoload -U compinit
+      () {
+        local dump="$ZDOTDIR/.zcompdump" dir
+        for dir in $fpath; do
+          if [[ $dir -nt $dump ]]; then
+            rm -f "$dump"
+            break
+          fi
+        done
+        compinit -C -d "$dump"
+      }
+    '';
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
 
@@ -56,6 +77,11 @@
       zs = "source $ZDOTDIR/.zshrc && echo 'Sourced!'";
     };
   };
+
+  # Rebuild the completion cache after a switch, as compinit -C never does
+  home.activation.zcompdump = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    run rm -f "${config.programs.zsh.dotDir}/.zcompdump"
+  '';
 
   programs.zoxide.enable = true;
 }
