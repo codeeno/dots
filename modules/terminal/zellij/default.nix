@@ -52,6 +52,7 @@ in
   imports = [
     ./scripts/agent.nix
     ./scripts/jolt.nix
+    ./scripts/side-terminal.nix
     ./theme.nix
   ];
 

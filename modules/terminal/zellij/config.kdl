@@ -79,6 +79,13 @@ keybinds {
     bind "Alt [" { PreviousSwapLayout; }
     bind "Alt ]" { NextSwapLayout; }
 
+    // Open a terminal next to neovim, then hide and show it, see scripts/side-terminal.nix
+    bind "Ctrl e" {
+      Run "zellij-side-terminal" {
+        background true
+      };
+    }
+
     // Toggle between the agent and the current tab, see scripts/agent.nix
     bind "Alt o" {
       Run "zellij-agent" {
