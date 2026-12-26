@@ -15,6 +15,7 @@
 
     treesitterParsers = with pkgs.vimPlugins.nvim-treesitter-parsers; [
       kdl
+      fish
     ];
 
     extras = {
