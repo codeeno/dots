@@ -115,6 +115,13 @@
     ];
   };
 
+  # Show up as "nvim" instead of the store path of the unwrapped binary. Zellij
+  # restores sessions with that name, and the wrapper sets the PATH for the tools above
+  programs.neovim.extraWrapperArgs = [
+    "--argv0"
+    "nvim"
+  ];
+
   home.shellAliases = {
     vim = "nvim";
   };
