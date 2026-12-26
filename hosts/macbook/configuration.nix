@@ -5,7 +5,7 @@
   nix-homebrew = {
     enable = true;
     enableRosetta = false;
-    user = user;
+    inherit user;
     autoMigrate = true;
   };
 
