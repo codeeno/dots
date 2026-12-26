@@ -75,7 +75,6 @@
 
       # Formatters
       gofumpt # Go
-      kdlfmt # KDL
       nixfmt # Nix
       prettier
       prettierd # JS/TS/CSS/HTML/JSON/Markdown
