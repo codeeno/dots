@@ -27,6 +27,16 @@ let
     ${lib.concatLines (settingsToKdl plugin.settings)}}
   '';
 
+  projectTabs = [
+    "tab" # shell
+    "tab { pane command=\"nvim\"; }"
+  ];
+  layout =
+    tabs:
+    pkgs.replaceVars ./layouts/default.kdl {
+      tabs = lib.concatMapStrings (tab: "  ${tab}\n") tabs;
+    };
+
   # A custom default layout drops the stock swap layouts (Alt [ and Alt ]), so
   # take them from zellij and replace its tab bar with zjstatus
   swapLayouts = pkgs.runCommand "zellij-default.swap.kdl" { } ''
@@ -39,6 +49,7 @@ let
 in
 {
   imports = [
+    ./scripts/jolt.nix
     ./theme.nix
   ];
 
@@ -54,8 +65,11 @@ in
     "zellij/config.kdl".source = pkgs.replaceVars ./config.kdl {
       plugins = lib.concatStrings (lib.mapAttrsToList toKdl plugins);
     };
-    "zellij/layouts/default.kdl".source = ./layouts/default.kdl;
+    "zellij/layouts/default.kdl".source = layout [ ];
     "zellij/layouts/default.swap.kdl".source = swapLayouts;
+    # For new project sessions, see scripts/jolt.nix
+    "zellij/layouts/project.kdl".source = layout projectTabs;
+    "zellij/layouts/project.swap.kdl".source = swapLayouts;
   }
   # Linked to fixed paths, as zellij asks for plugin permissions again when the path changes
   // lib.mapAttrs' (
