@@ -1,50 +1,48 @@
-{ lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  # Each file returns the plugin's wasm file (src) and its settings
+  plugins = lib.mapAttrs (_: file: import file { inherit config lib pkgs; }) {
+    autolock = ./plugins/autolock.nix;
+    navigator = ./plugins/navigator.nix;
+    smart-tabs = ./plugins/smart-tabs.nix;
+  };
+  pluginPath = name: "zellij/plugins/${name}.wasm";
+  # Nested attribute sets become nested blocks
+  settingsToKdl = lib.mapAttrsToList (
+    key: value:
+    if lib.isAttrs value then
+      "${key} {\n${lib.concatLines (settingsToKdl value)}}"
+    else
+      "${key} ${builtins.toJSON value}"
+  );
+  toKdl = name: plugin: ''
+    ${name} location="file:${config.xdg.configHome}/${pluginPath name}" {
+    ${lib.concatLines (settingsToKdl plugin.settings)}}
+  '';
+in
 {
   programs.zellij = {
     enable = lib.mkDefault true;
   };
 
-  # xdg.configFile."zellij/layouts/default.kdl".text = ''
-  #   layout {
-  #       default_tab_template {
-  #           children
-  #           pane size=1 borderless=true {
-  #               plugin location="file://${pkgs.zellijPlugins.zjstatus}" {
-  #                   format_left   "{mode} #[fg=#89B4FA,bold]{session}"
-  #                   format_center "{tabs}"
-  #                   format_right  "{command_git_branch} {datetime}"
-  #                   format_space  ""
-  #
-  #                   border_enabled  "false"
-  #                   border_char     "─"
-  #                   border_format   "#[fg=#6C7086]{char}"
-  #                   border_position "top"
-  #
-  #                   hide_frame_for_single_pane "true"
-  #
-  #                   mode_normal  "#[bg=blue] "
-  #                   mode_tmux    "#[bg=#ffc387] "
-  #
-  #                   tab_normal   "#[fg=#6C7086] {name} "
-  #                   tab_active   "#[fg=#9399B2,bold,italic] {name} "
-  #
-  #                   command_git_branch_command     "git rev-parse --abbrev-ref HEAD"
-  #                   command_git_branch_format      "#[fg=blue] {stdout} "
-  #                   command_git_branch_interval    "10"
-  #                   command_git_branch_rendermode  "static"
-  #
-  #                   datetime        "#[fg=#6C7086,bold] {format} "
-  #                   datetime_format "%A, %d %b %Y %H:%M"
-  #                   datetime_timezone "Europe/Berlin"
-  #               }
-  #           }
-  #       }
-  #   }
-  # '';
+  home.shellAliases.zj = "zellij";
 
-  xdg.configFile."zellij/config.kdl".source = ./config.kdl;
-  xdg.configFile."zellij/layouts" = {
-    source = ./layouts;
-    recursive = true;
-  };
+  xdg.configFile = {
+    "zellij/config.kdl".source = pkgs.replaceVars ./config.kdl {
+      plugins = lib.concatStrings (lib.mapAttrsToList toKdl plugins);
+    };
+    "zellij/layouts" = {
+      source = ./layouts;
+      recursive = true;
+    };
+  }
+  # Linked to fixed paths, as zellij asks for plugin permissions again when the path changes
+  // lib.mapAttrs' (
+    name: plugin: lib.nameValuePair (pluginPath name) { source = plugin.src; }
+  ) plugins;
 }
