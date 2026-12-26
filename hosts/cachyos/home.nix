@@ -5,6 +5,7 @@
 }:
 {
   imports = [
+    ../../modules/programs/ghostty.nix
     ../../modules/programs/kitty.nix
     ../../modules/terminal
     ../../modules/terminal/claude-code.nix
@@ -41,6 +42,10 @@
     home-manager.enable = true;
 
     # Installed via pacman, only configured here
+    ghostty = {
+      package = null;
+      systemd.enable = false; # needs a package, pacman's ghostty ships its own unit
+    };
     kitty.package = null;
     opencode.package = null;
 

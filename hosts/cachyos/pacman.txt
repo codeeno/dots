@@ -7,8 +7,12 @@ docker
 docker-buildx
 docker-compose
 
+# Links against the system libalpm, so the nixpkgs build does not work
+yay
+
 # GUI apps, so that they use the distro's GPU driver
 discord
+ghostty
 kitty
 opencode # keep on the same source as opencode-desktop, they share a database
 opencode-desktop

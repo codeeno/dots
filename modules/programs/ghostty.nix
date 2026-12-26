@@ -3,7 +3,7 @@
 {
   programs.ghostty = {
     enable = lib.mkDefault true;
-    package = pkgs.ghostty-bin;
+    package = lib.mkDefault pkgs.ghostty-bin;
 
     settings = {
       copy-on-select = "clipboard";
