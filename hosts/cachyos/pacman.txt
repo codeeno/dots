@@ -10,6 +10,9 @@ docker-compose
 # Links against the system libalpm, so the nixpkgs build does not work
 yay
 
+# Apps are declared in home.nix through nix-flatpak
+flatpak
+
 # GUI apps, so that they use the distro's GPU driver
 discord
 ghostty

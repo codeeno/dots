@@ -1,10 +1,12 @@
 {
+  inputs,
   pkgs,
   user,
   ...
 }:
 {
   imports = [
+    inputs.nix-flatpak.homeManagerModules.nix-flatpak
     ../../modules/programs/ghostty.nix
     ../../modules/programs/kitty.nix
     ../../modules/terminal
@@ -55,5 +57,17 @@
     };
   };
 
-  services.ssh-agent.enable = true;
+  services = {
+    # Flatpak itself is installed via pacman, apps are user installs from Flathub
+    flatpak = {
+      enable = true;
+      packages = [
+        "com.bambulab.BambuStudio"
+        "com.orcaslicer.OrcaSlicer"
+      ];
+      update.auto.enable = true; # weekly
+    };
+
+    ssh-agent.enable = true;
+  };
 }

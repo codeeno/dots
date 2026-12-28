@@ -19,6 +19,9 @@
     nix-homebrew = {
       url = "github:zhaofengli/nix-homebrew";
     };
+    nix-flatpak = {
+      url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
+    };
     lazyvim = {
       url = "github:pfassina/lazyvim-nix";
       inputs.nixpkgs.follows = "nixpkgs";
