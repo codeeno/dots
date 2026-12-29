@@ -65,7 +65,8 @@ let
   };
   modeName = mode: lib.toUpper (lib.replaceStrings [ "_" ] [ " " ] mode);
 
-  tabContent = "{name}{floating_indicator}{fullscreen_indicator}{sync_indicator}";
+  # Titles are set by scripts/pane-titles.nix. Not in the docs of zjstatus
+  tabContent = "{focused_pane_title}{floating_indicator}{fullscreen_indicator}{sync_indicator}";
 
   # What needs attention in all sessions and how many are running, eg.
   # "● 2 need you · 4 running". Built into zellij's own bars, but not available

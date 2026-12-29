@@ -30,7 +30,6 @@ load_plugins {
     role "link"
   }
   autolock
-  smart-tabs
 }
 
 //####################################################
@@ -43,7 +42,6 @@ keybinds {
   // Binds in "shared" also work while locked, so neovim never sees them.
   shared {
     // Create and close panes and tabs
-    // Without a name, as zellij then opens tabs noticeably slower
     bind "Alt t" { NewTab; }
     bind "Alt d" { NewPane "Right"; }
     bind "Alt Shift d" { NewPane "Down"; }
@@ -143,20 +141,9 @@ keybinds {
     }
   }
 
-  // Keep smart-tabs from overwriting a name set by hand, Esc hands the tab back to it
+  // The bar shows the title of the focused pane instead of the tab name
   tab {
-    bind "r" {
-      MessagePlugin "smart-tabs" { name "set_focused_to_manual"; }
-      SwitchToMode "RenameTab"
-      TabNameInput 0
-    }
-  }
-  renametab {
-    bind "Esc" {
-      UndoRenameTab
-      SwitchToMode "Tab"
-      MessagePlugin "smart-tabs" { name "set_focused_to_managed"; }
-    }
+    bind "r" { SwitchToMode "RenamePane"; PaneNameInput 0; }
   }
 
   // Not while locked, so that neovim keeps F1
