@@ -13,6 +13,7 @@ yay
 discord
 ghostty
 kitty
+obsidian
 opencode # keep on the same source as opencode-desktop, they share a database
 opencode-desktop
 
