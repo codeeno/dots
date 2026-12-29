@@ -64,6 +64,19 @@
 
     git.settings.user.email = "sebastian.kleboth@valiton.com";
 
+    # Use mise from Homebrew (nix-darwin) for faster updates; keep the config only
+    mise = {
+      package = null;
+      enableBashIntegration = false;
+      enableFishIntegration = false;
+      enableNushellIntegration = false;
+      enableZshIntegration = false;
+    };
+
+    zsh.initContent = ''
+      eval "$(/opt/homebrew/bin/mise activate zsh)"
+    '';
+
     lazygit.settings.services = {
       "gitlab.valiton.com" = "gitlab:gitlab.valiton.com";
       "gitlab.bfops.io" = "gitlab:gitlab.bfops.io";

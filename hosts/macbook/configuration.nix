@@ -46,6 +46,7 @@
       "chdig"
       "duckdb"
       "llmfit"
+      "mise"
       "openssl"
     ];
 
