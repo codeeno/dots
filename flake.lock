@@ -423,7 +423,8 @@
         "nix-flatpak": "nix-flatpak",
         "nix-homebrew": "nix-homebrew",
         "nixpkgs": "nixpkgs_3",
-        "sofka": "sofka"
+        "sofka": "sofka",
+        "zellij-quickswitch": "zellij-quickswitch"
       }
     },
     "sofka": {
@@ -458,6 +459,26 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "zellij-quickswitch": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798578115,
+        "narHash": "sha256-ZfN5RH+q4JmGDSY05RN0wTx28XifJsHIZ/+iUpGdyPQ=",
+        "owner": "codeeno",
+        "repo": "zellij-quickswitch",
+        "rev": "9c7b23927dd3e634fdc386d191fd7dfdb84e3972",
+        "type": "github"
+      },
+      "original": {
+        "owner": "codeeno",
+        "repo": "zellij-quickswitch",
         "type": "github"
       }
     }

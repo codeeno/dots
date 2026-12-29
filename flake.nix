@@ -29,6 +29,10 @@
     sofka = {
       url = "github:nklmilojevic/sofka";
     };
+    zellij-quickswitch = {
+      url = "github:codeeno/zellij-quickswitch";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
