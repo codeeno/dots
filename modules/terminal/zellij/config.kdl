@@ -103,14 +103,6 @@ keybinds {
         background true
       };
     }
-
-    // Pick, create, rename or delete sessions with zellij-jolt
-    bind "Alt p" {
-      Run "zellij-jolt" {
-        floating true
-        close_on_exit true
-      };
-    }
   }
 
   // navigator: forwards Ctrl hjkl to vim when focused, otherwise moves zellij panes

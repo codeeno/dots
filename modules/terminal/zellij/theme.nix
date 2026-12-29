@@ -15,7 +15,6 @@ let
   borderInactive = colors.grey;
 in
 {
-  # Used by zellij-jolt too, which takes its colors from this file
   xdg.configFile."zellij/themes/tokyo-night-custom.kdl".source =
     pkgs.runCommand "tokyo-night-custom.kdl" { }
       ''

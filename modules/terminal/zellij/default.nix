@@ -50,7 +50,6 @@ in
 {
   imports = [
     ./scripts/agent.nix
-    ./scripts/jolt.nix
     ./scripts/pane-titles.nix
     ./scripts/sessions.nix
     ./scripts/side-terminal.nix
@@ -71,7 +70,7 @@ in
     };
     "zellij/layouts/default.kdl".source = layout [ ];
     "zellij/layouts/default.swap.kdl".source = swapLayouts;
-    # For new project sessions, see scripts/jolt.nix
+    # For new project sessions, see scripts/sessions.nix
     "zellij/layouts/project.kdl".source = layout projectTabs;
     "zellij/layouts/project.swap.kdl".source = swapLayouts;
   }
