@@ -29,7 +29,7 @@ statix check .
 
 # Update flake inputs
 nix flake update                           # all inputs
-nix flake lock --update-input <input-name> # single input
+nix flake update <input-name>              # single input
 
 # Nix store maintenance
 just gc        # garbage collect unreachable paths
@@ -50,14 +50,18 @@ hosts/
   macbook/configuration.nix            # nix-darwin system config
   cachyos/home.nix                     # CachyOS desktop (x86_64-linux)
   cachyos/pacman.txt                   # Packages installed via pacman (Docker, GUI apps)
+  <hostname>/scripts/                  # Scripts for one host only (chihiro, macbook)
   arch-wsl/home.nix                    # WSL (x86_64-linux, minimal)
 modules/
   terminal/default.nix                 # Hub: packages, aliases, env vars, imports sub-modules
   terminal/<tool>.nix                  # Individual tool modules (git, fzf, tmux, starship, etc.)
   terminal/<tool>/default.nix          # Tool modules with extra files (eza, k9s, lazyvim, zsh, zellij)
   terminal/lazyvim/lua/                # Neovim config: config/ and plugins/ (Lua)
+  terminal/zellij/                     # Zellij: config.kdl, colors, theme and layouts
+  terminal/zellij/plugins/             # One file per plugin: its wasm file and settings
+  terminal/zellij/scripts/             # Scripts run by keybinds and shell hooks
   terminal/zsh/functions/              # Shell functions: git.zsh, aws.zsh, fzf.zsh
-  programs/                            # GUI programs (kitty.nix, ghostty.nix, zed.nix)
+  programs/                            # GUI programs (kitty, ghostty, opencode-desktop, zed)
   services/                            # Background services (colima.nix)
 ```
 
@@ -72,8 +76,8 @@ zellij) and everything in `programs/` and `services/` are imported individually 
 **Formatter:** `nixfmt`. 2-space indentation.
 
 **Module pattern:** Every module uses `lib.mkDefault true` for its enable option, making it
-active when imported but overridable per-host without `mkForce`. There are no custom options,
-no `mkEnableOption`, and no `mkIf` blocks:
+active when imported but overridable per-host without `mkForce`. Avoid custom options,
+`mkEnableOption` and `mkIf` blocks, only `granted.nix` and `opencode-desktop.nix` need them:
 
 ```nix
 { lib, ... }:
@@ -145,13 +149,27 @@ via Nix store paths in `zsh/default.nix`. Functions use lowercase names, `local`
 - **XDG compliance:** Configs in `~/.config/` where applicable.
 - **Host composition:** Host files import modules they need and add host-specific overrides.
 
+## Zellij
+
+- **Session switcher:** `Ctrl+Tab` opens
+  [zellij-quickswitch](https://github.com/codeeno/zellij-quickswitch), which has its own repository
+  and is a flake input. Change it there, push, then run `nix flake update zellij-quickswitch` here.
+  To try a local copy, add
+  `--override-input zellij-quickswitch path:<folder> --no-write-lock-file` to `home-manager switch`.
+- **Locked mode:** autolock locks zellij while neovim or the session switcher is focused. Binds in
+  the `shared` block of `config.kdl` also work while locked.
+- **Freed keys:** kitty and ghostty have to leave the keys to zellij that it binds, such as
+  `Ctrl+Tab`. This is set in their modules.
+- **New sessions** started by the switcher use the `project` layout, generated in `default.nix`.
+- Running sessions may keep some old settings after a switch, so test in a new one.
+
 ## Host Details
 
 | Host | System | Imports | Notes |
 |------|--------|---------|-------|
 | `chihiro` | x86_64-linux | terminal, kitty, zellij, claude-code, opencode-desktop, llm, colima | NVIDIA GPU, nerd-fonts, xsel |
 | `macbook` | aarch64-darwin | terminal, kitty, ghostty, zed, zellij, claude-code, opencode-desktop, granted, llm, colima | nix-darwin, work git email |
-| `cachyos` | x86_64-linux | terminal, kitty, ghostty, zellij, claude-code, llm | CachyOS (KDE Wayland), Docker and GUI apps via pacman, nerd-fonts, wl-clipboard, ssh-agent |
+| `cachyos` | x86_64-linux | terminal, kitty, ghostty, zellij, claude-code, llm | CachyOS (KDE Wayland), Docker and GUI apps via pacman, Flatpaks via nix-flatpak, mac-style Option key, nerd-fonts, wl-clipboard, ssh-agent |
 | `arch-wsl` | x86_64-linux | terminal, zellij, claude-code, llm | Minimal, ssh-agent |
 
 ## Git Conventions
@@ -165,17 +183,17 @@ via Nix store paths in `zsh/default.nix`. Functions use lowercase names, `local`
 
 | Alias | Expands to | Defined in |
 |-------|------------|------------|
-| `hm` | `home-manager switch --flake .` | zsh module |
 | `k` | `kubecolor` | terminal/default.nix |
 | `kc` | `kubectx` | terminal/default.nix |
 | `tf` | `tofu` | terminal/default.nix |
 | `tg` | `terragrunt` | terminal/default.nix |
-| `ll` | `eza -la` | zsh module |
-| `tree` | `eza --tree` | zsh module |
+| `ll` | `eza --long --header --git --all` | eza module |
+| `tree` | `eza --tree --icons` | eza module |
 | `gp` | `git pull` | git module |
 | `groot` | `cd $(git rev-parse --show-toplevel)` | git module |
 | `ldo` | `lazydocker` | terminal/default.nix |
 | `zj` | `zellij` | zellij module |
+| `zs` | reload `.zshrc` | zsh module |
 
 ## MCP Servers
 
