@@ -93,9 +93,21 @@ keybinds {
       };
     }
 
+    // Switch between running sessions, see scripts/sessions.nix
+    bind "Ctrl Tab" {
+      Run "zellij-sessions" "--next" {
+        background true
+      };
+    }
+    bind "Ctrl Shift Tab" {
+      Run "zellij-sessions" "--previous" {
+        background true
+      };
+    }
+
     // Pick, create, rename or delete sessions with zellij-jolt
     bind "Alt p" {
-      Run "zellij-jolt" {
+      Run "sh" "-c" "zellij-sessions --remember; exec zellij-jolt" {
         floating true
         close_on_exit true
       };

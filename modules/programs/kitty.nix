@@ -85,6 +85,10 @@
       "kitty_mod+s" = "no_op";
       "kitty_mod+x" = "no_op";
 
+      # Session switcher in zellij
+      "ctrl+tab" = "no_op";
+      "ctrl+shift+tab" = "no_op";
+
       "kitty_mod+[" = "no_op";
       "kitty_mod+]" = "no_op";
 
