@@ -1,6 +1,5 @@
 # Installed by `just switch-pacman`, which `just switch-hm` also runs.
 
-# Need a one-time setup, see "Installing Nix on CachyOS" in Obsidian
 docker
 docker-buildx
 docker-compose

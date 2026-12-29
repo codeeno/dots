@@ -50,7 +50,6 @@ hosts/
   macbook/configuration.nix            # nix-darwin system config
   cachyos/home.nix                     # CachyOS desktop (x86_64-linux)
   cachyos/pacman.txt                   # Packages installed via pacman (Docker, GUI apps)
-  cachyos/sshd.conf                    # sshd drop-in, copied to /etc by hand
   arch-wsl/home.nix                    # WSL (x86_64-linux, minimal)
 modules/
   terminal/default.nix                 # Hub: packages, aliases, env vars, imports sub-modules
