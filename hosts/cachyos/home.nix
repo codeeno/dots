@@ -110,7 +110,6 @@
   };
 
   services = {
-    # Flatpak itself is installed via pacman, apps are user installs from Flathub
     flatpak = {
       enable = true;
       packages = [
