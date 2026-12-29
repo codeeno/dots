@@ -38,10 +38,14 @@ let
   };
 
   # fastmcp 3.4.7 has a test that expects data without the newer `issuer` field.
+  # anthropic 2.10.0 has a test that fails on darwin: connection refused is reported as a timeout.
   # TODO: use pkgs.mcp-nixos again once `nix build nixpkgs#mcp-nixos` works
   mcp-nixos = pkgs.mcp-nixos.override {
     python3Packages = pkgs.python3Packages.overrideScope (
       _: prev: {
+        anthropic = prev.anthropic.overridePythonAttrs (old: {
+          disabledTests = old.disabledTests ++ [ "test_aiohttp_refused_connection_is_not_a_timeout" ];
+        });
         fastmcp = prev.fastmcp.overridePythonAttrs (old: {
           disabledTests = old.disabledTests ++ [ "test_storage_data_structure" ];
         });

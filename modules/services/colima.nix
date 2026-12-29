@@ -20,6 +20,9 @@ in
 {
   services.colima = {
     enable = lib.mkDefault true;
+    # krunkit pulls in gfxstream, which fails to build on darwin. Only needed for vmType "krunkit".
+    # TODO: Remove once https://github.com/NixOS/nixpkgs/pull/607718 is in nixos-unstable
+    package = lib.mkDefault (pkgs.colima.override { krunkit = null; });
     profiles = {
       docker = {
         isActive = true;
