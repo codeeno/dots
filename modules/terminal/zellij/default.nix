@@ -10,7 +10,6 @@ let
   plugins = lib.mapAttrs (_: file: import file { inherit config lib pkgs; }) {
     autolock = ./plugins/autolock.nix;
     navigator = ./plugins/navigator.nix;
-    smart-tabs = ./plugins/smart-tabs.nix;
     zjstatus = ./plugins/zjstatus.nix;
   };
   pluginPath = name: "zellij/plugins/${name}.wasm";
@@ -30,7 +29,7 @@ let
   # The agent is not listed, Alt o opens it when needed, see scripts/agent.nix
   projectTabs = [
     "tab" # shell
-    "tab { pane command=\"nvim\"; }"
+    "tab { pane name=\" nvim\" command=\"nvim\"; }"
   ];
   layout =
     tabs:
@@ -51,7 +50,8 @@ in
 {
   imports = [
     ./scripts/agent.nix
-    ./scripts/jolt.nix
+    ./scripts/pane-titles.nix
+    ./scripts/sessions.nix
     ./scripts/side-terminal.nix
     ./theme.nix
   ];
@@ -70,7 +70,7 @@ in
     };
     "zellij/layouts/default.kdl".source = layout [ ];
     "zellij/layouts/default.swap.kdl".source = swapLayouts;
-    # For new project sessions, see scripts/jolt.nix
+    # For new project sessions, see scripts/sessions.nix
     "zellij/layouts/project.kdl".source = layout projectTabs;
     "zellij/layouts/project.swap.kdl".source = swapLayouts;
   }

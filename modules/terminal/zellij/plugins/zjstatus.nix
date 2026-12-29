@@ -65,7 +65,8 @@ let
   };
   modeName = mode: lib.toUpper (lib.replaceStrings [ "_" ] [ " " ] mode);
 
-  tabContent = "{name}{floating_indicator}{fullscreen_indicator}{sync_indicator}";
+  # Titles are set by scripts/pane-titles.nix. Not in the docs of zjstatus
+  tabContent = "{focused_pane_title}{floating_indicator}{fullscreen_indicator}{sync_indicator}";
 
   # What needs attention in all sessions and how many are running, eg.
   # "● 2 need you · 4 running". Built into zellij's own bars, but not available
@@ -162,7 +163,18 @@ let
   ) modes;
 in
 {
-  src = pkgs.zellijPlugins.zjstatus;
+  # Every tab runs its own bar, which without this patch handles updates of all sessions.
+  # Remove once released: https://github.com/dj95/zjstatus/pull/322
+  src = pkgs.zellijPlugins.zjstatus.overrideAttrs (wrapped: {
+    src = wrapped.src.overrideAttrs (previous: {
+      patches = (previous.patches or [ ]) ++ [
+        (pkgs.fetchpatch {
+          url = "https://github.com/dj95/zjstatus/commit/4830b36fbcb0384a3f733bbba00fa1895bc4b37f.patch";
+          hash = "sha256-k7zac621jb9CoOA1BWbGbYeN+Xiv1TnjgzlIasKRQNI=";
+        })
+      ];
+    });
+  });
   inherit settings;
   packages = [ attention ];
 }

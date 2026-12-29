@@ -21,7 +21,7 @@ let
       tabs=$(zellij action list-tabs --json)
       # Not the active tab from the list, every attached terminal has its own
       current=$(zellij action current-tab-info --json | jq '.tab_id')
-      # Looked up by command, as smart-tabs renames the tab
+      # Looked up by command, as the tab has no name of its own
       agent=$(zellij action list-panes --json | jq 'first(.[] | select(.terminal_command // "" | test("(^|/)${agent}( |$)"))).tab_id')
 
       if [[ $current == "$agent" ]]; then
