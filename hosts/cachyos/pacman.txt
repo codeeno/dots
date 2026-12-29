@@ -1,11 +1,9 @@
 # Installed by `just switch-pacman`, which `just switch-hm` also runs.
 
-# Needs a one-time setup:
-#   sudo systemctl enable --now docker.service
-#   sudo usermod -aG docker $USER
 docker
 docker-buildx
 docker-compose
+openssh
 
 # Links against the system libalpm, so the nixpkgs build does not work
 yay
@@ -17,6 +15,7 @@ flatpak
 discord
 ghostty
 kitty
+obsidian
 opencode # keep on the same source as opencode-desktop, they share a database
 opencode-desktop
 
