@@ -13,6 +13,7 @@ let
     smart-tabs = ./plugins/smart-tabs.nix;
     zjstatus = ./plugins/zjstatus.nix;
   };
+  inherit (plugins.smart-tabs) label;
   pluginPath = name: "zellij/plugins/${name}.wasm";
   # Nested attribute sets become nested blocks
   settingsToKdl = lib.mapAttrsToList (
@@ -27,10 +28,11 @@ let
     ${lib.concatLines (settingsToKdl plugin.settings)}}
   '';
 
+  shellTab = "tab name=\"${label "zsh"}\"";
   # The agent is not listed, Alt o opens it when needed, see scripts/agent.nix
   projectTabs = [
-    "tab" # shell
-    "tab { pane command=\"nvim\"; }"
+    shellTab
+    "tab name=\"${label "nvim"}\" { pane command=\"nvim\"; }"
   ];
   layout =
     tabs:
@@ -69,7 +71,7 @@ in
     "zellij/config.kdl".source = pkgs.replaceVars ./config.kdl {
       plugins = lib.concatStrings (lib.mapAttrsToList toKdl plugins);
     };
-    "zellij/layouts/default.kdl".source = layout [ ];
+    "zellij/layouts/default.kdl".source = layout [ shellTab ];
     "zellij/layouts/default.swap.kdl".source = swapLayouts;
     # For new project sessions, see scripts/jolt.nix
     "zellij/layouts/project.kdl".source = layout projectTabs;

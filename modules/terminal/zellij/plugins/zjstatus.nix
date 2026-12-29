@@ -162,7 +162,18 @@ let
   ) modes;
 in
 {
-  src = pkgs.zellijPlugins.zjstatus;
+  # Every tab runs its own bar, which without this patch handles updates of all sessions.
+  # Remove once released: https://github.com/dj95/zjstatus/pull/322
+  src = pkgs.zellijPlugins.zjstatus.overrideAttrs (wrapped: {
+    src = wrapped.src.overrideAttrs (previous: {
+      patches = (previous.patches or [ ]) ++ [
+        (pkgs.fetchpatch {
+          url = "https://github.com/dj95/zjstatus/commit/4830b36fbcb0384a3f733bbba00fa1895bc4b37f.patch";
+          hash = "sha256-k7zac621jb9CoOA1BWbGbYeN+Xiv1TnjgzlIasKRQNI=";
+        })
+      ];
+    });
+  });
   inherit settings;
   packages = [ attention ];
 }

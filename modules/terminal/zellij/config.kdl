@@ -43,6 +43,7 @@ keybinds {
   // Binds in "shared" also work while locked, so neovim never sees them.
   shared {
     // Create and close panes and tabs
+    // Without a name, as zellij then opens tabs noticeably slower
     bind "Alt t" { NewTab; }
     bind "Alt d" { NewPane "Right"; }
     bind "Alt Shift d" { NewPane "Down"; }
