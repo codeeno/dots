@@ -53,6 +53,9 @@
 
   };
 
+  # Switch zellij tabs with Cmd instead of Alt
+  custom.zellij.tabModifier = "Super";
+
   programs = {
     # Let Home Manager install and manage itself.
     home-manager.enable = true;

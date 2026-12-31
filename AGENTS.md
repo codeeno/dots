@@ -77,7 +77,7 @@ zellij) and everything in `programs/` and `services/` are imported individually 
 
 **Module pattern:** Every module uses `lib.mkDefault true` for its enable option, making it
 active when imported but overridable per-host without `mkForce`. Avoid custom options,
-`mkEnableOption` and `mkIf` blocks, only `granted.nix` and `opencode-desktop.nix` need them:
+`mkEnableOption` and `mkIf` blocks, only `granted.nix`, `opencode-desktop.nix` and `zellij` need them:
 
 ```nix
 { lib, ... }:

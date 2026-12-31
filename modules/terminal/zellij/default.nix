@@ -56,26 +56,35 @@ in
     ./theme.nix
   ];
 
-  programs.zellij = {
-    enable = lib.mkDefault true;
+  options.custom.zellij.tabModifier = lib.mkOption {
+    type = lib.types.str;
+    default = "Alt";
+    description = "Modifier that switches tabs together with Shift h/l";
   };
 
-  home.packages = lib.concatMap (plugin: plugin.packages or [ ]) (lib.attrValues plugins);
-
-  home.shellAliases.zj = "zellij";
-
-  xdg.configFile = {
-    "zellij/config.kdl".source = pkgs.replaceVars ./config.kdl {
-      plugins = lib.concatStrings (lib.mapAttrsToList toKdl plugins);
+  config = {
+    programs.zellij = {
+      enable = lib.mkDefault true;
     };
-    "zellij/layouts/default.kdl".source = layout [ ];
-    "zellij/layouts/default.swap.kdl".source = swapLayouts;
-    # For new project sessions, see scripts/sessions.nix
-    "zellij/layouts/project.kdl".source = layout projectTabs;
-    "zellij/layouts/project.swap.kdl".source = swapLayouts;
-  }
-  # Linked to fixed paths, as zellij asks for plugin permissions again when the path changes
-  // lib.mapAttrs' (
-    name: plugin: lib.nameValuePair (pluginPath name) { source = plugin.src; }
-  ) plugins;
+
+    home.packages = lib.concatMap (plugin: plugin.packages or [ ]) (lib.attrValues plugins);
+
+    home.shellAliases.zj = "zellij";
+
+    xdg.configFile = {
+      "zellij/config.kdl".source = pkgs.replaceVars ./config.kdl {
+        inherit (config.custom.zellij) tabModifier;
+        plugins = lib.concatStrings (lib.mapAttrsToList toKdl plugins);
+      };
+      "zellij/layouts/default.kdl".source = layout [ ];
+      "zellij/layouts/default.swap.kdl".source = swapLayouts;
+      # For new project sessions, see scripts/sessions.nix
+      "zellij/layouts/project.kdl".source = layout projectTabs;
+      "zellij/layouts/project.swap.kdl".source = swapLayouts;
+    }
+    # Linked to fixed paths, as zellij asks for plugin permissions again when the path changes
+    // lib.mapAttrs' (
+      name: plugin: lib.nameValuePair (pluginPath name) { source = plugin.src; }
+    ) plugins;
+  };
 }

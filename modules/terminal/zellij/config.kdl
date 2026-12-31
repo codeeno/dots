@@ -51,9 +51,9 @@ keybinds {
     bind "Ctrl Alt Shift h" { MoveTab "Left"; }
     bind "Ctrl Alt Shift l" { MoveTab "Right"; }
 
-    // Navigate tabs
-    bind "Alt Shift h" { GoToPreviousTab; }
-    bind "Alt Shift l" { GoToNextTab; }
+    // Navigate tabs, tabModifier is an option in default.nix
+    bind "@tabModifier@ Shift h" { GoToPreviousTab; }
+    bind "@tabModifier@ Shift l" { GoToNextTab; }
     bind "Alt 1" { GoToTab 1; }
     bind "Alt 2" { GoToTab 2; }
     bind "Alt 3" { GoToTab 3; }
