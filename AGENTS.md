@@ -153,7 +153,8 @@ via Nix store paths in `zsh/default.nix`. Functions use lowercase names, `local`
 
 - **Session switcher:** `Ctrl+Tab` opens
   [zellij-quickswitch](https://github.com/codeeno/zellij-quickswitch), which has its own repository
-  and is a flake input. Change it there, push, then run `nix flake update zellij-quickswitch` here.
+  and is a flake input pinned to a release tag. Change it there, tag and push a release, then bump
+  the tag in `flake.nix` and run `nix flake update zellij-quickswitch` here.
   To try a local copy, add
   `--override-input zellij-quickswitch path:<folder> --no-write-lock-file` to `home-manager switch`.
 - **Locked mode:** autolock locks zellij while neovim or the session switcher is focused. Binds in
