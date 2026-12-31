@@ -37,6 +37,12 @@ let
       tabs = lib.concatMapStrings (tab: "  ${tab}\n") tabs;
     };
 
+  zj-cleanup = pkgs.writeShellApplication {
+    name = "zj-cleanup";
+    runtimeInputs = [ config.programs.zellij.package ];
+    text = builtins.readFile ./scripts/zj-cleanup.sh;
+  };
+
   # A custom default layout drops the stock swap layouts (Alt [ and Alt ]), so
   # take them from zellij and replace its tab bar with zjstatus
   swapLayouts = pkgs.runCommand "zellij-default.swap.kdl" { } ''
@@ -67,7 +73,10 @@ in
       enable = lib.mkDefault true;
     };
 
-    home.packages = lib.concatMap (plugin: plugin.packages or [ ]) (lib.attrValues plugins);
+    home.packages = [
+      zj-cleanup
+    ]
+    ++ lib.concatMap (plugin: plugin.packages or [ ]) (lib.attrValues plugins);
 
     home.shellAliases.zj = "zellij";
 
