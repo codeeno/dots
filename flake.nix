@@ -30,7 +30,7 @@
       url = "github:nklmilojevic/sofka";
     };
     zellij-quickswitch = {
-      url = "github:codeeno/zellij-quickswitch/v0.2.0";
+      url = "github:codeeno/zellij-quickswitch/v0.2.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

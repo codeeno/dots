@@ -469,16 +469,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1798733284,
-        "narHash": "sha256-xTwqxhkqQSzTaa5G516rRMCIZri8jyh2zjjG8pWTajY=",
+        "lastModified": 1798734568,
+        "narHash": "sha256-FIbWqD6dhlPwm4hFuMl+6Z+EMLkb9Od0UYFiyx7KMW8=",
         "owner": "codeeno",
         "repo": "zellij-quickswitch",
-        "rev": "0bebf8afd11ee2d66dcf1011c7b64f47f940c34c",
+        "rev": "88c3094f4d5992569c920ec6587bcbe91e913093",
         "type": "github"
       },
       "original": {
         "owner": "codeeno",
-        "ref": "v0.2.0",
+        "ref": "v0.2.1",
         "repo": "zellij-quickswitch",
         "type": "github"
       }
