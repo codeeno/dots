@@ -159,6 +159,8 @@ via Nix store paths in `zsh/default.nix`. Functions use lowercase names, `local`
   `--override-input zellij-quickswitch path:<folder> --no-write-lock-file` to `home-manager switch`.
 - **Locked mode:** autolock locks zellij while neovim or the session switcher is focused. Binds in
   the `shared` block of `config.kdl` also work while locked.
+- **Modifier:** binds in `config.kdl` use `@modifier@` instead of `Alt`. It is `Alt` by default and
+  `Super` (Cmd) on the macbook, set with `custom.zellij.modifier`.
 - **Freed keys:** kitty and ghostty have to leave the keys to zellij that it binds, such as
   `Ctrl+Tab`. This is set in their modules.
 - **New sessions** started by the switcher use the `project` layout, generated in `default.nix`.

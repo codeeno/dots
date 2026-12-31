@@ -56,10 +56,10 @@ in
     ./theme.nix
   ];
 
-  options.custom.zellij.tabModifier = lib.mkOption {
+  options.custom.zellij.modifier = lib.mkOption {
     type = lib.types.str;
     default = "Alt";
-    description = "Modifier that switches tabs together with Shift h/l";
+    description = "Modifier of the keybinds in config.kdl and the stock ones on Alt";
   };
 
   config = {
@@ -73,7 +73,7 @@ in
 
     xdg.configFile = {
       "zellij/config.kdl".source = pkgs.replaceVars ./config.kdl {
-        inherit (config.custom.zellij) tabModifier;
+        inherit (config.custom.zellij) modifier;
         plugins = lib.concatStrings (lib.mapAttrsToList toKdl plugins);
       };
       "zellij/layouts/default.kdl".source = layout [ ];

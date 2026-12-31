@@ -36,47 +36,48 @@ load_plugins {
 //# Keybinds
 //####################################################
 
-// Merged with the stock binds, see `zellij setup --dump-keybinds default`
-keybinds {
+// Merged with the stock binds, see `zellij setup --dump-keybinds default`.
+// The modifier is Alt, or Cmd on the macbook, see the option in default.nix
+keybinds secondary="@modifier@" {
   // autolock locks zellij while neovim is focused.
   // Binds in "shared" also work while locked, so neovim never sees them.
   shared {
     // Create and close panes and tabs
-    bind "Alt t" { NewTab; }
-    bind "Alt d" { NewPane "Right"; }
-    bind "Alt Shift d" { NewPane "Down"; }
-    bind "Alt w" { CloseFocus; }
+    bind "@modifier@ t" { NewTab; }
+    bind "@modifier@ d" { NewPane "Right"; }
+    bind "@modifier@ Shift d" { NewPane "Down"; }
+    bind "@modifier@ w" { CloseFocus; }
 
     // Move tabs
-    bind "Ctrl Alt Shift h" { MoveTab "Left"; }
-    bind "Ctrl Alt Shift l" { MoveTab "Right"; }
+    bind "Ctrl @modifier@ Shift h" { MoveTab "Left"; }
+    bind "Ctrl @modifier@ Shift l" { MoveTab "Right"; }
 
-    // Navigate tabs, tabModifier is an option in default.nix
-    bind "@tabModifier@ Shift h" { GoToPreviousTab; }
-    bind "@tabModifier@ Shift l" { GoToNextTab; }
-    bind "Alt 1" { GoToTab 1; }
-    bind "Alt 2" { GoToTab 2; }
-    bind "Alt 3" { GoToTab 3; }
-    bind "Alt 4" { GoToTab 4; }
-    bind "Alt 5" { GoToTab 5; }
-    bind "Alt 6" { GoToTab 6; }
-    bind "Alt 7" { GoToTab 7; }
-    bind "Alt 8" { GoToTab 8; }
-    bind "Alt 9" { GoToTab 9; }
+    // Navigate tabs
+    bind "@modifier@ Shift h" { GoToPreviousTab; }
+    bind "@modifier@ Shift l" { GoToNextTab; }
+    bind "@modifier@ 1" { GoToTab 1; }
+    bind "@modifier@ 2" { GoToTab 2; }
+    bind "@modifier@ 3" { GoToTab 3; }
+    bind "@modifier@ 4" { GoToTab 4; }
+    bind "@modifier@ 5" { GoToTab 5; }
+    bind "@modifier@ 6" { GoToTab 6; }
+    bind "@modifier@ 7" { GoToTab 7; }
+    bind "@modifier@ 8" { GoToTab 8; }
+    bind "@modifier@ 9" { GoToTab 9; }
 
     // Resize
-    bind "Alt Left" { Resize "Increase Left"; }
-    bind "Alt Down" { Resize "Increase Down"; }
-    bind "Alt Up" { Resize "Increase Up"; }
-    bind "Alt Right" { Resize "Increase Right"; }
+    bind "@modifier@ Left" { Resize "Increase Left"; }
+    bind "@modifier@ Down" { Resize "Increase Down"; }
+    bind "@modifier@ Up" { Resize "Increase Up"; }
+    bind "@modifier@ Right" { Resize "Increase Right"; }
 
     // Stock binds, moved here so that they work while locked. Alt h/j/k/l/n/i are
     // left to neovim, LazyVim moves lines with Alt j/k.
-    bind "Alt f" { ToggleFloatingPanes; }
-    bind "Alt =" "Alt +" { Resize "Increase"; }
-    bind "Alt -" { Resize "Decrease"; }
-    bind "Alt [" { PreviousSwapLayout; }
-    bind "Alt ]" { NextSwapLayout; }
+    bind "@modifier@ f" { ToggleFloatingPanes; }
+    bind "@modifier@ =" "@modifier@ +" { Resize "Increase"; }
+    bind "@modifier@ -" { Resize "Decrease"; }
+    bind "@modifier@ [" { PreviousSwapLayout; }
+    bind "@modifier@ ]" { NextSwapLayout; }
 
     // Open a terminal next to neovim, then hide and show it, see scripts/side-terminal.nix
     bind "Ctrl e" {
@@ -86,7 +87,7 @@ keybinds {
     }
 
     // Toggle between the agent and the current tab, see scripts/agent.nix
-    bind "Alt o" {
+    bind "@modifier@ o" {
       Run "zellij-agent" {
         background true
       };
