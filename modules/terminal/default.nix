@@ -37,7 +37,6 @@
       tldr
       uv
       wget
-      worktrunk
       yamale
       yamllint
       yq
@@ -100,6 +99,7 @@
     ./ssh.nix
     ./starship.nix
     ./tmux
+    ./worktrunk.nix
     ./yazi.nix
     ./zsh
   ];
