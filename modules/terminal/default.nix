@@ -37,6 +37,7 @@
       tldr
       uv
       wget
+      worktrunk
       yamale
       yamllint
       yq
