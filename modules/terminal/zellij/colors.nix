@@ -3,6 +3,7 @@
   background = "#222436";
   dark = "#1d202f";
   selection = "#3b4261";
+  textSelection = "#2d3f76"; # mouse selection, as in kitty
   grey = "#545c7e";
   text = "#c0caf5";
   blue = "#7aa2f7";
